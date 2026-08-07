@@ -9,7 +9,7 @@ public class Board {
         String[][] board = new String[nbRows][nbColumns];
 
         for (String[] strings : board) {
-            Arrays.fill(strings, "u");
+            Arrays.fill(strings, Constants.HIDDEN);
         }
 
         return board;
@@ -28,7 +28,7 @@ public class Board {
 
         for (int i = 0; i < nbBombs; i++) {
             int[] loc = availableLocations.get(i);
-            board[loc[0]][loc[1]] = "x";
+            board[loc[0]][loc[1]] = Constants.BOMB;
         }
     }
 
@@ -47,18 +47,18 @@ public class Board {
             for (int j = 0; j < board[i].length; j++) {
 
                 switch (board[i][j]) {
-                    case "u":
-                        System.out.printf("%2s", "■");
+                    case Constants.HIDDEN:
+                        System.out.printf("%2s", Constants.HIDDEN);
                         break;
-                    case "x":
+                    case Constants.BOMB:
                         if (gameOver) {
-                            System.out.printf("%2s", "x");
+                            System.out.printf("%2s", Constants.BOMB);
                         } else {
-                            System.out.printf("%2s", "■");
+                            System.out.printf("%2s", Constants.HIDDEN);
                         }
                         break;
                     case "0":
-                        System.out.printf("%2s", ".");
+                        System.out.printf("%2s", Constants.EMPTY);
                         break;
                     default:
                         System.out.printf("%2s", board[i][j]);
