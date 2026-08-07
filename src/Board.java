@@ -1,12 +1,53 @@
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
 public class Board {
 
-    public static void drawBoard(int nbRows, int nbColumns) {
-        for (int i = 0; i < nbRows; i++) {
+    public static String[][] initBoard(int nbRows, int nbColumns) {
+        String[][] board = new String[nbRows][nbColumns];
 
-            for (int j = 0; j < nbColumns; j++) {
+        for (String[] strings : board) {
+            Arrays.fill(strings, ".");
+        }
 
-                System.out.print(" . ");
+        return board;
+    }
+
+    public static void setBombs(String[][] board, int nbBombs) {
+        List<int[]> availableLocations = new ArrayList<>();
+
+        for (int i = 0; i < board.length; i++) {
+            for (int j = 0; j < board[i].length; j++) {
+                availableLocations.add(new int[]{i, j});
             }
+        }
+
+        Collections.shuffle(availableLocations);
+
+        for (int i = 0; i < nbBombs; i++) {
+            int[] loc = availableLocations.get(i);
+            board[loc[0]][loc[1]] = "x";
+        }
+    }
+
+    public static void drawBoard(String[][] board) {
+
+        System.out.print("   ");
+        for (int j = 0; j < board[0].length; j++) {
+            System.out.printf("%2c", (char) ('A' + j));
+        }
+        System.out.println();
+
+
+        for (int i = 0; i < board.length; i++) {
+            System.out.printf("%2d ", i + 1);
+
+            for (int j = 0; j < board[i].length; j++) {
+                System.out.printf("%2s", board[i][j]);
+            }
+
             System.out.println();
         }
     }

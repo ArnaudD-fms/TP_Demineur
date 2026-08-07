@@ -4,14 +4,17 @@ import java.util.Scanner;
 public class Main {
 
     public static void main(String[] args) {
-        int nbRow = 6;
-        int nbColumn = 12;
 
-        Scanner sc = new Scanner(System.in);
+        int nbRows = 9;
+        int nbColumns = 12;
 
-        int[] coordinates = InputManager.askCoordinates(sc, nbRow, nbColumn);
+        String[][] board = Board.initBoard(nbRows, nbColumns);
 
-        System.out.println(Arrays.toString(coordinates));
+        Board.drawBoard(board);
+
+        Board.setBombs(board, 9);
+
+        Board.drawBoard(board);
 
     }
 }
