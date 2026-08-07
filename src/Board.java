@@ -9,7 +9,7 @@ public class Board {
         String[][] board = new String[nbRows][nbColumns];
 
         for (String[] strings : board) {
-            Arrays.fill(strings, ".");
+            Arrays.fill(strings, "u");
         }
 
         return board;
@@ -32,7 +32,7 @@ public class Board {
         }
     }
 
-    public static void drawBoard(String[][] board) {
+    public static void drawBoard(String[][] board, boolean gameOver) {
 
         System.out.print("   ");
         for (int j = 0; j < board[0].length; j++) {
@@ -45,10 +45,47 @@ public class Board {
             System.out.printf("%2d ", i + 1);
 
             for (int j = 0; j < board[i].length; j++) {
-                System.out.printf("%2s", board[i][j]);
-            }
 
+                switch (board[i][j]) {
+                    case "u":
+                        System.out.printf("%2s", "■");
+                        break;
+                    case "x":
+                        if (gameOver) {
+                            System.out.printf("%2s", "x");
+                        } else {
+                            System.out.printf("%2s", "■");
+                        }
+                        break;
+                    case "0":
+                        System.out.printf("%2s", ".");
+                        break;
+                    default:
+                        System.out.printf("%2s", board[i][j]);
+                }
+            }
             System.out.println();
         }
     }
+
+    public static void debugMode(String[][] board) {
+
+        System.out.print("   ");
+        for (int j = 0; j < board[0].length; j++) {
+            System.out.printf("%2c", (char) ('A' + j));
+        }
+        System.out.println();
+
+
+        for (int i = 0; i < board.length; i++) {
+            System.out.printf("%2d ", i + 1);
+
+            for (int j = 0; j < board[i].length; j++) {
+
+                System.out.printf("%2s", board[i][j]);
+
+                }
+                System.out.println();
+            }
+        }
 }
